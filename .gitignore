@@ -7,3 +7,7 @@
 # Python cache
 __pycache__/
 *.pyc
+
+# Run output - regenerated on every run, may contain Jira/app data
+reports/
+screenshots/
