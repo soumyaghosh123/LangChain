@@ -233,7 +233,6 @@ Registered in `TOOLSETS` in `framework/agent_framework.py`. The tool files live 
 | `none` | – | No tools: it only reads and writes |
 | `playwright` | `tools/playwright_tools.py` | A real Chromium browser: open, click, type, assert, screenshot, console errors… |
 | `jira` | `tools/jira_tools.py` | Read-only Jira: `get_jira_issue`, `search_jira_issues` (JQL), `get_issue_comments` |
-| `example` | `tools/tools_template.py` | Two sample tools, as a starting point |
 
 **Add your own tool file** (for example an API tester):
 1. Copy `framework/tools/tools_template.py` → `framework/tools/api_tools.py`.

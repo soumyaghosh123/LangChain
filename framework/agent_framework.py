@@ -49,7 +49,6 @@ TOOLSETS = {
     "none":       None,                                      # writing-only agent
     "playwright": ("playwright_tools", "PLAYWRIGHT_TOOLS"),  # real browser (playwright_tools.py)
     "jira":       ("jira_tools",       "TOOLS"),             # read Jira issues (jira_tools.py)
-    "example":    ("tools_template",   "TOOLS"),             # starter file to copy
 }
 
 
