@@ -62,7 +62,7 @@ APP_URL = os.getenv("APP_URL", "")
 # Which Jira stories to read - nothing hard-coded, it comes from .env:
 #   JIRA_ISSUE_KEY=PROJ-123                                  one story
 #   JIRA_JQL=project = PROJ AND issuetype = Story            several stories (wins if both are set)
-JIRA_QUERY =  os.getenv("JIRA_ISSUE_KEY", "KAN-3")
+JIRA_QUERY =  os.getenv("JIRA_ISSUE_KEY", "")
 JIRA_MAX_ISSUES = 5                     # cap for JQL searches, keeps runs short and cheap
 
 
@@ -201,71 +201,33 @@ EXECUTION RULES:
 - Keep test cases suitable for browser automation.
 - Do not combine unrelated scenarios in one test case.
 
-REAL-TIME REPORTING VALIDATION:
+VALIDATION CHECKPOINTS (inside the steps):
 
-Include multiple validation checkpoints in every test case
-for execution reporting.
-
-Each checkpoint must identify:
-- checkpoint_name
-- step_number
-- validation_description
-- expected_result
+After every important action, add a separate "Verify ..." step that checks
+the result in the browser. Each test case must have at least 3 Verify steps.
 
 Examples:
-- Application URL loaded
-- Login form displayed
-- Input field accepted the value
-- Validation message displayed
-- Successful navigation completed
-- Final application state verified
+- Verify the application URL is loaded and the login form is displayed
+- Verify the username field shows the entered value
+- Verify the error message "<text from the story>" is displayed
+- Verify the Products page is shown after login
+- Verify the final application state matches the expected result
 
-These are reporting checkpoints, not actual execution results.
-Do not claim that a checkpoint passed before execution.
+Use only messages and elements that are stated in the story; never invent them.
 
 OUTPUT REQUIREMENTS:
+(The field layout comes from "output": "test_cases" - do not describe it here.)
 
-Return only valid JSON.
-
-Use this structure:
-
-{{
-  "test_cases": [
-    {{
-      "test_case_id": "TC_001",
-      "title": "Descriptive test case title",
-      "test_type": "Positive",
-      "category": "Functional",
-      "priority": "High",
-      "acceptance_criteria": "Relevant acceptance criterion",
-      "preconditions": [],
-      "test_data": {{}},
-      "steps": [
-        {{
-          "step_number": 1,
-          "action": "Open the application URL",
-          "expected_result": "Application is loaded successfully"
-        }}
-      ],
-      "expected_result": "Final expected application behavior",
-      "validation_checkpoints": [
-        {{
-          "checkpoint_name": "Application loaded",
-          "step_number": 1,
-          "validation_description": "Verify the application is accessible",
-          "expected_result": "Application is loaded successfully"
-        }}
-      ],
-      "tags": ["functional", "positive"]
-    }}
-  ]
-}}
-
-Ensure:
-- Test case IDs are unique and sequential.
-- All test cases follow the same JSON schema.
-- Expected results are specific and observable.
-- The final output contains no Markdown or explanatory text.
+- story_key: the key of the user story (e.g. KAN-3).
+- id: unique and sequential - TC01, TC02, TC03, ...
+- steps: one plain sentence per step, action first, then its check,
+  e.g. "Click Login -> the Products page is shown".
+- type: the closest of Positive, Negative, Boundary, UI, API.
+- tags: the acceptance criterion it covers (e.g. "AC1") plus the category
+  (e.g. "functional", "validation", "security").
+- expected_result: the final, specific, observable outcome.
+- test_data: only values used in the steps, with credentials as
+  ${{APP_USERNAME}} / ${{APP_PASSWORD}}.
 """
 }
 
