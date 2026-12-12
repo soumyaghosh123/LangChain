@@ -47,6 +47,8 @@ LangChain/                         ← run everything from this folder
 │   ├── agent_framework.py         ← the engine
 │   ├── 10_Structured_Output.py    ← output formats (what an agent returns)
 │   ├── scenario_report.py         ← the HTML test report
+│   ├── jenkins/
+│   │   └── Jenkins_Setup_LangChain_Pipeline.pdf  ← run any agent from Jenkins (setup guide + pipeline script)
 │   └── tools/
 │       ├── playwright_tools.py    ← "tools": "playwright"  (real browser)
 │       ├── jira_tools.py          ← "tools": "jira"        (read Jira issues)
